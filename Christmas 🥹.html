@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  overflow:hidden;
+  background: linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+  color:white;
+}
+
+.page{
+  width:100vw;
+  height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:22px;
+}
+
+.page.active{
+  display:flex;
+  animation:fade 1.6s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:scale(0.94);}
+  to{opacity:1; transform:scale(1);}
+}
+
+h1{
+  font-size:2.4rem;
+  margin-bottom:18px;
+  color:#ffd6e8;
+  text-shadow:0 0 18px rgba(255,182,193,0.9);
+}
+
+p{
+  font-size:1.15rem;
+  line-height:1.7;
+  max-width:650px;
+}
+
+button{
+  margin-top:28px;
+  padding:12px 34px;
+  border:none;
+  border-radius:30px;
+  font-size:1rem;
+  background:linear-gradient(45deg,#ff416c,#ff4b2b);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 22px rgba(255,75,43,0.7);
+}
+
+button:hover{
+  transform:scale(1.06);
+}
+
+/* Snow */
+.snow{
+  position:absolute;
+  top:-10px;
+  color:white;
+  animation:snowfall linear infinite;
+  opacity:0.9;
+}
+
+@keyframes snowfall{
+  to{ transform:translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1>🎄 Merry Christmas ❤️</h1>
+  <p>
+    Christmas came with lights,  
+    but somehow you made it brighter.  
+    Softer.  
+    Warmer than I ever expected.
+  </p>
+  <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h1>✨ About You</h1>
+  <p>
+    You don’t even try,  
+    yet you become the calm in my noise.  
+    The pause between my thoughts.  
+    The smile I don’t plan, but feel.
+  </p>
+  <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 3 (Poetic) -->
+<div class="page">
+  <h1>❄️ A Little Poetry</h1>
+  <p>
+    If feelings had seasons,  
+    you’d be winter sunlight —  
+    quiet, gentle,  
+    yet strong enough to stay.
+    <br><br>
+    And I think my heart  
+    learned warmth  
+    from you.
+  </p>
+  <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <h1>🤍 Honest Words</h1>
+  <p>
+    I may not always know  
+    how to express things perfectly.  
+    But I feel things deeply.  
+    And you matter — more than I say.
+  </p>
+  <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 5 (Emotional) -->
+<div class="page">
+  <h1>🌙 Quiet Emotions</h1>
+  <p>
+    There are days I just hope  
+    you feel valued, understood,  
+    and never alone.  
+    Even when I’m silent,  
+    I care — always.
+  </p>
+  <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 6 (Poetic) -->
+<div class="page">
+  <h1>🎁 This Christmas</h1>
+  <p>
+    I don’t promise perfection.  
+    I don’t promise forever words.  
+    I promise honesty,  
+    warmth,  
+    and a heart that means well  
+    — especially for you.
+  </p>
+  <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 7 (Final) -->
+<div class="page">
+  <h1>❤️ Always</h1>
+  <p>
+    No matter the season,  
+    no matter the distance,  
+    you’ll always have  
+    a gentle corner  
+    in my heart.
+    <br><br>
+    Merry Christmas 💫
+    <br><br>
+    from your nasamajh bacha
+  </p>
+</div>
+
+<script>
+let pages=document.querySelectorAll('.page');
+let index=0;
+
+function nextPage(){
+  pages[index].classList.remove('active');
+  index++;
+  if(index<pages.length){
+    pages[index].classList.add('active');
+  }
+}
+
+/* Snow generator */
+for(let i=0;i<45;i++){
+  let snow=document.createElement("div");
+  snow.innerHTML="❄";
+  snow.className="snow";
+  snow.style.left=Math.random()*100+"vw";
+  snow.style.fontSize=Math.random()*22+10+"px";
+  snow.style.animationDuration=Math.random()*6+5+"s";
+  document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
